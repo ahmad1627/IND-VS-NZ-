@@ -1,0 +1,13 @@
+{
+  "id": "SA_BAN_T20I_2026",
+  "title": "South Africa vs Bangladesh Fantasy 2026",
+  "series": "South Africa vs Bangladesh Men's T20I Series 2026",
+  "timezone": "Africa/Johannesburg",
+  "format": "T20I",
+  "teams": {"SA":"South Africa","BAN":"Bangladesh"},
+  "fixtures": [
+    [1,"1st","2026-12-10T16:00:00.000Z","Diamond Oval, Kimberley","18:00"],
+    [2,"2nd","2026-12-12T12:30:00.000Z","Willowmoore Park, Benoni","14:30"],
+    [3,"3rd","2026-12-13T12:30:00.000Z","SuperSport Park, Centurion","14:30"]
+  ]
+}

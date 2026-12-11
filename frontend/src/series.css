@@ -1,0 +1,417 @@
+/* South Africa (Proteas Green & Gold) vs Bangladesh (Tigers Dark Green & Red) Broadcast System */
+
+.series-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 28px;
+  padding: 30px 36px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-top: 3px solid var(--stadium-gold);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(37, 99, 235, 0.18), transparent 55%),
+    radial-gradient(ellipse at 88% 12%, rgba(245, 197, 66, 0.12), transparent 52%),
+    linear-gradient(125deg, #0D172A 0%, #081223 55%, #0B1932 100%);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  color: #CBD5E1;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-eyebrow > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--stadium-gold);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
+}
+
+.series-hero h1 {
+  margin: 14px 0 12px;
+  line-height: 0.94;
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #F8FAFC;
+}
+
+.series-hero h1 > span {
+  display: block;
+}
+
+.series-hero h1 > span:first-child {
+  color: var(--stadium-gold);
+}
+
+.series-hero h1 small {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: #94A3B8;
+  margin: 6px 0;
+}
+
+.hero-period {
+  color: #FFB81C;
+}
+
+.hero-intro {
+  color: #CBD5E1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.hero-primary,
+.hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 11px;
+  padding: 11px 20px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.hero-primary {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+  color: #09111E;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.hero-primary:hover {
+  filter: brightness(1.06);
+}
+
+.hero-secondary {
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #E2E8F0;
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.hero-secondary:hover {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(30, 41, 59, 0.75);
+}
+
+.hero-match {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 12px;
+  background: rgba(6, 13, 26, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.hero-match strong {
+  display: block;
+  color: var(--stadium-gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.hero-match p {
+  color: #F1F5F9;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.hero-match small {
+  color: #94A3B8;
+  font-size: 11px;
+}
+
+.hero-proof {
+  margin-top: 14px;
+  font-size: 11px;
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hero-orbit {
+  position: absolute;
+  width: 580px;
+  height: 580px;
+  right: -180px;
+  top: -220px;
+  border: 1px solid rgba(148, 163, 184, 0.09);
+  border-radius: 50%;
+  box-shadow: 0 0 0 50px rgba(37, 99, 235, 0.03), 0 0 0 100px rgba(245, 158, 11, 0.02);
+  pointer-events: none;
+}
+
+.hero-orbit span {
+  font-size: 240px;
+  line-height: 1;
+  font-weight: 900;
+  color: rgba(148, 163, 184, 0.04);
+  position: absolute;
+  top: 235px;
+  left: 30px;
+}
+
+/* Broadcast Rivalry Scorebug Panel */
+.rivalry-panel {
+  align-self: center;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 38px 1fr;
+  gap: 0;
+  z-index: 1;
+}
+
+.rivalry-team {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 18px;
+  min-width: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.rivalry-team strong {
+  font-size: clamp(38px, 4.4vw, 66px);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+}
+
+.rivalry-team > span:not(.team-kicker) {
+  font-size: 16px;
+  font-weight: 700;
+  color: #F8FAFC;
+  margin-top: 2px;
+}
+
+.rivalry-team small {
+  font-size: 11px;
+  margin-top: 8px;
+  color: #CBD5E1;
+}
+
+.team-kicker {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+.rivalry-team.team-sa {
+  border-top: 3px solid #FFB81C;
+  background: linear-gradient(160deg, rgba(8, 120, 62, 0.34) 0%, rgba(13, 23, 42, 0.85) 100%);
+}
+
+.rivalry-team.team-sa .team-kicker {
+  color: #FFB81C;
+}
+
+.rivalry-team.team-sa strong {
+  color: #34D399;
+}
+
+.rivalry-team.team-ban {
+  border-top: 3px solid #F42A41;
+  background: linear-gradient(160deg, rgba(0, 106, 78, 0.34) 0%, rgba(13, 23, 42, 0.88) 100%);
+}
+
+.rivalry-team.team-ban .team-kicker {
+  color: #F42A41;
+}
+
+.rivalry-team.team-ban strong {
+  color: #FB7185;
+}
+
+.rivalry-divider {
+  display: grid;
+  place-items: center;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 13px;
+  color: #FBBF24;
+}
+
+.rivalry-divider span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(13, 23, 42, 0.95);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.rivalry-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  margin-top: 14px;
+  padding-top: 12px;
+  color: #94A3B8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* Interactive Control Minimum Touch Targets */
+button,
+input,
+select {
+  min-height: 44px;
+}
+
+.mobile-bottom-nav {
+  padding-bottom: max(4px, env(safe-area-inset-bottom));
+}
+
+/* Rank movement pills in Leaderboard */
+.eng-rank-movement {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.eng-rank-movement.eng-up {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.eng-rank-movement.eng-down {
+  background: rgba(244, 63, 94, 0.15);
+  color: #FB7185;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
+.eng-rank-movement.eng-neutral {
+  background: rgba(148, 163, 184, 0.1);
+  color: #94A3B8;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+  .series-hero {
+    padding: 24px;
+    gap: 20px;
+  }
+  .team-kicker {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 640px) {
+  .series-hero {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 14px;
+    border-radius: 18px;
+  }
+  .series-hero h1 {
+    font-size: 38px;
+  }
+  .rivalry-team {
+    padding: 16px 12px;
+  }
+  .rivalry-team strong {
+    font-size: 42px;
+  }
+  .hero-proof {
+    font-size: 10px;
+  }
+  .hero-eyebrow {
+    font-size: 9px;
+  }
+  .hero-actions {
+    gap: 8px;
+  }
+  .hero-primary,
+  .hero-secondary {
+    padding: 11px 14px;
+  }
+  .fixture-carousel-shell,
+  .team-builder-shell,
+  .leaderboard-shell {
+    backdrop-filter: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .series-hero {
+    padding: 18px;
+  }
+  .series-hero h1 {
+    font-size: clamp(30px, 9.5vw, 38px);
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .rivalry-team {
+    padding: 14px 10px;
+  }
+  .rivalry-team strong {
+    font-size: 36px;
+  }
+  .rivalry-team > span:not(.team-kicker) {
+    font-size: 14px;
+  }
+  .rivalry-footer {
+    flex-wrap: wrap;
+    letter-spacing: 0.05em;
+  }
+  .team-builder-shell {
+    padding: 12px;
+  }
+}
+
+/* Off-screen layout/paint skipping for long player & leaderboard lists */
+.player-pick-card,
+.leaderboard-row {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 76px;
+}
