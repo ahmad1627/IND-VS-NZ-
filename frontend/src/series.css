@@ -1,0 +1,402 @@
+/* India vs Sri Lanka — Tapmad-Inspired Editorial Match Banner */
+
+.series-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  border: 1px solid #252A31;
+  border-radius: 14px;
+  background: #13161A;
+  box-shadow: none;
+}
+
+.hero-orbit {
+  display: none;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  color: #9CA3AF;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-eyebrow > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #37C673;
+}
+
+.series-hero h1 {
+  margin: 12px 0 10px;
+  line-height: 1.05;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #F3F4F6;
+}
+
+.series-hero h1 > span {
+  display: block;
+}
+
+.series-hero h1 > span:first-child {
+  color: #FCEA77;
+}
+
+.series-hero h1 small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: #9CA3AF;
+  margin: 4px 0;
+}
+
+.hero-period {
+  color: #37C673;
+}
+
+.hero-intro {
+  color: #9CA3AF;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.hero-primary,
+.hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.hero-primary {
+  background: #37C673;
+  color: #06130B;
+  box-shadow: none;
+}
+
+.hero-primary:hover {
+  background: #2EB064;
+}
+
+.hero-secondary {
+  border: 1px solid #252A31;
+  color: #F3F4F6;
+  background: #1B1F24;
+}
+
+.hero-secondary:hover {
+  border-color: #343B45;
+  background: #252A31;
+}
+
+.hero-match {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid #252A31;
+  border-radius: 10px;
+  background: #0B0D0F;
+  box-shadow: none;
+}
+
+.hero-match strong {
+  display: block;
+  color: #37C673;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+}
+
+.hero-match p,
+.hero-match small {
+  overflow-wrap: anywhere;
+}
+
+.hero-match p {
+  color: #F3F4F6;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.hero-match small {
+  color: #9CA3AF;
+  font-size: 11px;
+  display: block;
+  margin-top: 2px;
+}
+
+.hero-proof {
+  margin-top: 14px;
+  font-size: 11px;
+  color: #9CA3AF;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Flat Rivalry Scorebug Panel */
+.rivalry-panel {
+  align-self: center;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 38px 1fr;
+  gap: 0;
+  z-index: 1;
+}
+
+.rivalry-team {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 16px;
+  min-width: 0;
+  border-radius: 12px;
+  border: 1px solid #252A31;
+  background: #0B0D0F;
+  box-shadow: none;
+}
+
+.rivalry-team strong {
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.rivalry-team > span:not(.team-kicker) {
+  font-size: 15px;
+  font-weight: 700;
+  color: #F3F4F6;
+  margin-top: 2px;
+}
+
+.rivalry-team small {
+  font-size: 11px;
+  margin-top: 6px;
+  color: #9CA3AF;
+}
+
+.team-kicker {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+.rivalry-team.team-ind {
+  border-top: 2px solid #F59E0B;
+  background: #0B0D0F;
+}
+
+.rivalry-team.team-ind .team-kicker {
+  color: #F59E0B;
+}
+
+.rivalry-team.team-ind strong {
+  color: #3B82F6;
+}
+
+.rivalry-team.team-sl {
+  border-top: 2px solid #FCEA77;
+  background: #0B0D0F;
+}
+
+.rivalry-team.team-sl .team-kicker {
+  color: #FCEA77;
+}
+
+.rivalry-team.team-sl strong {
+  color: #FCEA77;
+}
+
+.rivalry-divider {
+  display: grid;
+  place-items: center;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 12px;
+  color: #9CA3AF;
+}
+
+.rivalry-divider span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #13161A;
+  border: 1px solid #252A31;
+  color: #F3F4F6;
+}
+
+.rivalry-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #252A31;
+  margin-top: 14px;
+  padding-top: 12px;
+  color: #9CA3AF;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* Interactive Control Minimum Touch Targets */
+button,
+input,
+select {
+  min-height: 44px;
+}
+
+.mobile-bottom-nav {
+  padding-bottom: max(4px, env(safe-area-inset-bottom));
+}
+
+/* Rank movement pills in Leaderboard */
+.eng-rank-movement {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.eng-rank-movement.eng-up {
+  background: rgba(55, 198, 115, 0.14);
+  color: #37C673;
+  border: 1px solid rgba(55, 198, 115, 0.35);
+}
+
+.eng-rank-movement.eng-down {
+  background: rgba(244, 63, 94, 0.15);
+  color: #FB7185;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
+.eng-rank-movement.eng-neutral {
+  background: #1B1F24;
+  color: #9CA3AF;
+  border: 1px solid #252A31;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+  .series-hero {
+    padding: 22px;
+    gap: 18px;
+  }
+  .team-kicker {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 640px) {
+  .series-hero {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 14px;
+    border-radius: 12px;
+  }
+  .series-hero h1 {
+    font-size: 32px;
+  }
+  .rivalry-team {
+    padding: 14px 12px;
+  }
+  .rivalry-team strong {
+    font-size: 36px;
+  }
+  .hero-proof {
+    font-size: 10px;
+  }
+  .hero-eyebrow {
+    font-size: 9px;
+  }
+  .hero-actions {
+    gap: 8px;
+  }
+  .hero-primary,
+  .hero-secondary {
+    padding: 11px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .series-hero {
+    padding: 16px;
+  }
+  .series-hero h1 {
+    font-size: clamp(28px, 8.5vw, 34px);
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .rivalry-team {
+    padding: 12px 10px;
+  }
+  .rivalry-team strong {
+    font-size: 32px;
+  }
+  .rivalry-team > span:not(.team-kicker) {
+    font-size: 14px;
+  }
+  .rivalry-footer {
+    flex-wrap: wrap;
+    letter-spacing: 0.05em;
+  }
+  .team-builder-shell {
+    padding: 12px;
+  }
+}
+
+/* Off-screen layout/paint skipping for long player & leaderboard lists */
+.player-pick-card,
+.leaderboard-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 168px;
+}
+
+@media (min-width: 640px) {
+  .leaderboard-row {
+    contain-intrinsic-size: auto 76px;
+  }
+}

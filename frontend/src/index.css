@@ -1,0 +1,601 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #0A1419;
+    color: #F3F4EC;
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A1419;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A3C40;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3E5359;
+}
+
+/* --------------------------------------------------------------------------
+   "The Night-Session Cricket Studio" — Design Tokens & Primitives
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+  /* Surfaces */
+  --fs-canvas: #0A1419;
+  --fs-surface: #111F24;
+  --fs-surface-raised: #192A30;
+  --fs-surface-strong: #20343A;
+  --fs-chalk: #F1F0E7;
+  --fs-chalk-ink: #0A1419;
+  /* Borders */
+  --fs-border: #2A3C40;
+  --fs-border-strong: #3E5359;
+  /* Text */
+  --fs-text-primary: #F3F4EC;
+  --fs-text-secondary: #A5B4B0;
+  --fs-text-muted: #788985;
+  /* Actions & accents */
+  --fs-lime: #C7EF69;
+  --fs-lime-hover: #B4E454;
+  --fs-lime-ink: #0B1709;
+  --fs-copper: #E8AC67;
+  --fs-copper-ink: #241305;
+  --fs-urgent: #F07869;
+  --fs-urgent-ink: #2E0A07;
+  /* Radii */
+  --fs-radius: 10px;
+  --fs-radius-lg: 16px;
+  /* Team identity (data-driven fallbacks) */
+  --team-ind: #2563EB;
+  --team-ind-highlight: #FF9933;
+  --team-sl: #1746A2;
+  --team-sl-highlight: #F5C542;
+
+  /* Legacy aliases retained for compatibility */
+  --bg-canvas: var(--fs-canvas);
+  --bg-surface: var(--fs-surface);
+  --bg-elevated: var(--fs-surface-raised);
+  --border-subtle: var(--fs-border);
+  --border-strong: var(--fs-border-strong);
+  --accent-primary: var(--fs-lime);
+  --accent-primary-hover: var(--fs-lime-hover);
+  --accent-cta-ink: var(--fs-lime-ink);
+  --accent-gold: var(--fs-copper);
+  --text-primary: var(--fs-text-primary);
+  --text-secondary: var(--fs-text-secondary);
+  --text-muted: var(--fs-text-muted);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.teko-font {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+button:not(:disabled),
+summary {
+  cursor: pointer;
+}
+
+/* --- Primitives: one coherent interactive system --- */
+.fs-surface {
+  background-color: var(--fs-surface);
+}
+.fs-surface-raised {
+  background-color: var(--fs-surface-raised);
+}
+.fs-surface-strong {
+  background-color: var(--fs-surface-strong);
+}
+.fs-chalk-surface {
+  background-color: var(--fs-chalk);
+  color: var(--fs-chalk-ink);
+}
+.fs-border {
+  border-color: var(--fs-border);
+}
+.fs-border-strong {
+  border-color: var(--fs-border-strong);
+}
+.fs-text-primary {
+  color: var(--fs-text-primary);
+}
+.fs-text-secondary {
+  color: var(--fs-text-secondary);
+}
+.fs-text-muted {
+  color: var(--fs-text-muted);
+}
+
+.fs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--fs-radius);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 120ms ease, opacity 120ms ease, background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  touch-action: manipulation;
+  min-height: 44px;
+}
+.fs-btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+.fs-btn:focus-visible {
+  outline: 2px solid var(--fs-lime);
+  outline-offset: 2px;
+}
+.fs-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fs-btn-sm {
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  min-height: 34px;
+}
+.fs-btn-primary {
+  background: var(--fs-lime);
+  color: var(--fs-lime-ink);
+  border-color: var(--fs-lime);
+}
+.fs-btn-primary:hover:not(:disabled) {
+  background: var(--fs-lime-hover);
+  border-color: var(--fs-lime-hover);
+}
+.fs-btn-copper {
+  background: var(--fs-copper);
+  color: var(--fs-copper-ink);
+  border-color: var(--fs-copper);
+}
+.fs-btn-copper:hover:not(:disabled) {
+  background: #DF9E53;
+}
+.fs-btn-outline {
+  background: var(--fs-surface-raised);
+  color: var(--fs-text-primary);
+  border: 1px solid var(--fs-border-strong);
+}
+.fs-btn-outline:hover:not(:disabled) {
+  background: var(--fs-surface-strong);
+  border-color: var(--fs-text-secondary);
+}
+.fs-btn-ghost {
+  background: transparent;
+  color: var(--fs-text-secondary);
+  border: 1px solid transparent;
+}
+.fs-btn-ghost:hover:not(:disabled) {
+  color: var(--fs-text-primary);
+  background: var(--fs-surface-strong);
+}
+.fs-btn-danger {
+  background: var(--fs-urgent);
+  color: var(--fs-urgent-ink);
+  border-color: var(--fs-urgent);
+}
+.fs-btn-danger:hover:not(:disabled) {
+  background: #E86555;
+}
+
+/* Pills & badges — WCAG AA contrast on dark surfaces */
+.fs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--fs-border);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--fs-text-secondary);
+  background: var(--fs-surface-raised);
+}
+.fs-pill-lime {
+  background: rgba(199, 239, 105, 0.14);
+  color: #C7EF69;
+  border-color: rgba(199, 239, 105, 0.38);
+}
+.fs-pill-copper {
+  background: rgba(232, 172, 103, 0.14);
+  color: #E8AC67;
+  border-color: rgba(232, 172, 103, 0.38);
+}
+.fs-pill-urgent {
+  background: rgba(240, 120, 105, 0.14);
+  color: #F5968A;
+  border-color: rgba(240, 120, 105, 0.42);
+}
+.fs-pill-solid-lime {
+  background: var(--fs-lime);
+  color: var(--fs-lime-ink);
+  border-color: var(--fs-lime);
+}
+.fs-pill-team-ind {
+  background: rgba(37, 99, 235, 0.18);
+  color: #DBEAFE;
+  border-color: rgba(59, 130, 246, 0.48);
+}
+.fs-pill-team-sl {
+  background: rgba(23, 70, 162, 0.22);
+  color: #FEF08A;
+  border-color: rgba(245, 197, 66, 0.48);
+}
+
+/* Dividers & labels */
+.fs-divider {
+  border: none;
+  border-top: 1px solid var(--fs-border);
+  margin: 0;
+}
+.fs-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fs-text-muted);
+}
+
+/* Surface panels */
+.fs-panel {
+  background: var(--fs-surface);
+  border: 1px solid var(--fs-border);
+  border-radius: var(--fs-radius-lg);
+}
+.fs-panel-strong {
+  background: var(--fs-surface-raised);
+  border: 1px solid var(--fs-border-strong);
+  border-radius: var(--fs-radius-lg);
+}
+.fs-pad {
+  padding: 16px;
+}
+@media (min-width: 640px) {
+  .fs-pad { padding: 20px; }
+}
+
+/* Player pick row */
+.fs-player-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--fs-border);
+  border-radius: var(--fs-radius);
+  transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease;
+  background: var(--fs-surface);
+}
+.fs-player-row:hover {
+  border-color: var(--fs-border-strong);
+  background: var(--fs-surface-raised);
+}
+.fs-player-row[data-selected="true"] {
+  border: 1.5px solid var(--fs-lime);
+  background: rgba(199, 239, 105, 0.08);
+}
+.fs-player-row[data-unavailable="true"] {
+  border-color: rgba(120, 137, 133, 0.35);
+  background: var(--fs-surface);
+  opacity: 0.8;
+}
+.fs-player-row[data-selected="true"][data-unavailable="true"] {
+  border-color: var(--fs-lime);
+  opacity: 1;
+}
+
+/* Role stat chips in the progress bar */
+.fs-role-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--fs-border);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--fs-text-secondary);
+  background: var(--fs-surface-raised);
+  min-height: 36px;
+}
+
+/* Primary Flat Sports CTA (legacy alias) */
+.btn-broadcast-cta {
+  background: var(--fs-lime);
+  color: var(--fs-lime-ink);
+  font-weight: 700;
+  border-radius: var(--fs-radius);
+  box-shadow: none;
+}
+.btn-broadcast-cta:hover:not(:disabled) {
+  background: var(--fs-lime-hover);
+  box-shadow: none;
+}
+
+/* Cricket Pitch Turf — calm night-session broadcast green */
+.cricket-turf-bg {
+  background: repeating-linear-gradient(
+    0deg,
+    #133022 0px,
+    #133022 30px,
+    #0E261B 30px,
+    #0E261B 60px
+  );
+  box-shadow: none;
+}
+
+.wicket-strip {
+  background: linear-gradient(180deg, #D9B182 0%, #C69864 50%, #D9B182 100%);
+  box-shadow: none;
+}
+
+.gold-glow,
+.emerald-glow {
+  box-shadow: none;
+}
+
+/* Fantasy team submission celebration */
+.fantasy-celebration-backdrop {
+  background: rgba(10, 20, 25, 0.92);
+  animation: fantasyBackdropIn 150ms ease-out both;
+}
+
+.fantasy-celebration-card {
+  animation: fantasyCardIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fantasy-confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 7px;
+  height: 13px;
+  border-radius: 2px;
+  background: hsl(var(--confetti-hue), 82%, 65%);
+  opacity: 0.9;
+  animation-name: fantasyConfettiFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fantasyBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fantasyCardIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fantasyConfettiFall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.95; }
+  100% { transform: translate3d(35px, 105vh, 0) rotate(620deg); opacity: 0; }
+}
+
+/* App Shell */
+.fantasy-app-shell {
+  position: relative;
+  isolation: isolate;
+  background: var(--fs-canvas);
+  color: var(--fs-text-primary);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.fantasy-main-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  min-width: 0;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  padding-top: 1rem;
+}
+
+/* Component surface shells */
+.match-countdown-banner,
+.fixture-carousel-shell,
+.team-builder-shell,
+.pitch-preview-shell,
+.leaderboard-shell,
+.series-standings-shell {
+  background-color: var(--fs-surface);
+  border: 1px solid var(--fs-border);
+  border-radius: var(--fs-radius-lg);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Fixture Cards */
+.fixture-card {
+  position: relative;
+  background: var(--fs-surface-raised);
+  border: 1px solid var(--fs-border);
+  border-radius: var(--fs-radius);
+  box-shadow: none;
+  transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+.fixture-card:hover {
+  background: var(--fs-surface-strong);
+  border-color: var(--fs-border-strong);
+}
+.fixture-card[aria-pressed="true"] {
+  background: rgba(199, 239, 105, 0.08);
+  border: 1.5px solid var(--fs-lime);
+}
+.fixture-card:focus-visible {
+  outline: 2px solid var(--fs-lime);
+  outline-offset: 2px;
+}
+
+/* Athlete Pick Rows (legacy alias) */
+.player-pick-card {
+  position: relative;
+  background: var(--fs-surface-raised);
+  border: 1px solid var(--fs-border);
+  box-shadow: none;
+  transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+.player-pick-card:hover {
+  background: var(--fs-surface-strong);
+  border-color: var(--fs-border-strong);
+}
+.player-pick-card[data-selected="true"] {
+  background: rgba(199, 239, 105, 0.09);
+  border: 1.5px solid var(--fs-lime);
+}
+
+/* Pitch Surface */
+.pitch-preview-shell {
+  overflow-x: hidden;
+}
+
+.pitch-surface {
+  box-shadow: none;
+}
+
+.pitch-surface::before {
+  content: none;
+}
+
+/* Leaderboard Rows */
+.leaderboard-row {
+  transition: background-color 120ms ease, border-color 120ms ease;
+  min-width: 0;
+}
+.leaderboard-row:hover {
+  background-color: var(--fs-surface-raised);
+  border-color: var(--fs-border-strong);
+}
+
+.lb-chip-scroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+
+.lb-chip-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pitch formation rows */
+.lineup-role {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+}
+
+.lineup-token,
+button.lineup-token {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 88px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.lineup-token .token-name {
+  width: 100%;
+  max-width: 100%;
+}
+
+.lineup-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+  max-width: 86px;
+  margin-top: 4px;
+}
+
+@media (min-width: 640px) {
+  .lineup-role {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .lineup-token {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+
+  .lineup-actions {
+    display: flex;
+    width: auto;
+    max-width: none;
+    gap: 4px;
+  }
+}
+
+/* Interactive Control Ergonomics & Focus */
+.fantasy-app-shell button:not(:disabled) {
+  transition-property: transform, opacity, background-color, border-color, color;
+  transition-duration: 120ms;
+}
+
+.fantasy-app-shell button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.fantasy-app-shell button:focus-visible,
+.fantasy-app-shell a:focus-visible,
+.fantasy-app-shell input:focus-visible,
+.fantasy-app-shell select:focus-visible {
+  outline: 2px solid var(--fs-lime);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .fantasy-main-content { padding-top: 0.75rem; }
+  .fixture-card:hover,
+  .leaderboard-row:hover,
+  .player-pick-card:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
