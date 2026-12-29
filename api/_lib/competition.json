@@ -1,0 +1,13 @@
+{
+  "id": "IND_SL_T20I_2026",
+  "title": "India vs Sri Lanka Fantasy 2026",
+  "series": "India vs Sri Lanka Men's T20I Series 2026",
+  "timezone": "Asia/Kolkata",
+  "format": "T20I",
+  "teams": {"IND":"India","SL":"Sri Lanka"},
+  "fixtures": [
+    [1222,"1st","2026-12-22T13:30:00.000Z","Niranjan Shah Stadium, Rajkot, India"],
+    [1224,"2nd","2026-12-24T13:30:00.000Z","Barabati Stadium, Cuttack, India"],
+    [1227,"3rd","2026-12-27T13:30:00.000Z","Maharashtra Cricket Association Stadium, Pune, India"]
+  ]
+}
