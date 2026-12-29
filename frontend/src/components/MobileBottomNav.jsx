@@ -16,7 +16,7 @@ const MobileBottomNav = ({ activeTab, setActiveTab, onOpenAuth, onOpenProfile })
   return (
     <nav
       aria-label="Mobile navigation"
-      className="mobile-bottom-nav fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-[#0A1419]/95 border-t border-[#2A3C40] px-1.5 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))]"
+      className="mobile-bottom-nav fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-[#0A1419] border-t border-[#2A3C40] px-1.5 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))]"
     >
       <div className={`grid ${isAdmin ? 'grid-cols-6' : 'grid-cols-5'} gap-0.5`}>
         <button

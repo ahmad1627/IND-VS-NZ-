@@ -141,7 +141,7 @@ export default function AiFantasyAssistant({ players, selected, match, locked, b
                   if (!p) return null;
                   return (
                     <div key={id} className="flex items-center gap-2.5 rounded-lg p-2 border border-[#2A3C40] bg-[#0A1419]">
-                      <JerseyIcon team={p.team} initials={getInitials(p.name)} size="sm" />
+                      <JerseyIcon team={p.team} initials={getInitials(p.name)} role={p.role} size="sm" />
                       <div className="min-w-0 flex-1">
                         <span className="text-xs font-bold text-[#F3F4EC] truncate block">{p.name}</span>
                         <span className="text-[10px] text-[#788985] font-semibold">{p.team} · {p.role}</span>

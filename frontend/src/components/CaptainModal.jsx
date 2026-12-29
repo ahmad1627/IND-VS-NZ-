@@ -75,7 +75,7 @@ const CaptainModal = ({
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <JerseyIcon team={player.team} initials={getInitials(player.name)} size="md" />
+                  <JerseyIcon team={player.team} initials={getInitials(player.name)} role={player.role} size="md" />
                   <div className="min-w-0">
                     <strong className="text-sm text-[#F3F4EC] flex items-center gap-1.5 flex-wrap">
                       <span className="truncate">{player.name}</span>

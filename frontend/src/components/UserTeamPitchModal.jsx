@@ -91,18 +91,9 @@ const UserTeamPitchModal = ({ isOpen, onClose, teamDetails, loading, isAdmin, on
           <JerseyIcon
             team={player.team}
             initials={getInitials(player.name)}
+            role={player.role}
             size="pitch"
-            className={
-              isInspected
-                ? 'drop-shadow-[0_0_8px_rgba(199,239,105,0.8)] scale-105'
-                : isBooster
-                  ? 'drop-shadow-[0_0_6px_rgba(139,92,246,0.65)]'
-                  : isC
-                    ? 'drop-shadow-[0_0_6px_rgba(232,172,103,0.65)]'
-                    : isVC
-                      ? 'drop-shadow-[0_0_6px_rgba(59,130,246,0.65)]'
-                      : ''
-            }
+            className={isInspected ? 'scale-105' : ''}
           />
         </div>
         <div
@@ -199,7 +190,7 @@ const UserTeamPitchModal = ({ isOpen, onClose, teamDetails, loading, isAdmin, on
               }`}
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <JerseyIcon team={player.team} initials={getInitials(player.name)} size="md" />
+                <JerseyIcon team={player.team} initials={getInitials(player.name)} role={player.role} size="md" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="text-sm font-bold text-[#F3F4EC] truncate">{player.name}</span>

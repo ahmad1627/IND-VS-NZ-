@@ -569,7 +569,7 @@ function App() {
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <span className="px-2.5 py-0.5 rounded-full bg-[#192A30] border border-[#2A3C40] text-[10px] font-bold text-[#A5B4B0] uppercase">
-                  {(selectedMatch || activeMatch).status}
+                  {isCurrentMatchLocked ? 'Lineups Locked' : (selectedMatch || activeMatch).status}
                 </span>
                 <button
                   type="button"

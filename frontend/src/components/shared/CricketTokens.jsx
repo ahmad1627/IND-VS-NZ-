@@ -7,12 +7,96 @@ export const getInitials = (name = '') => {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 };
 
+export const ROLE_LABELS = {
+  WK: 'Wicketkeeper',
+  BAT: 'Batter',
+  AR: 'All-Rounder',
+  BOWL: 'Bowler',
+};
+
+export const RoleIcon = ({ role, className = 'w-[13px] h-[13px] sm:w-[15px] sm:h-[15px]' }) => {
+  if (role === 'WK') {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M6 7h5.5M12.5 7H18" />
+        <path d="M7 7v13M12 7v13M17 7v13" />
+      </svg>
+    );
+  }
+  if (role === 'BAT') {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M15.5 4.5l4 4-8.5 8.5a2.2 2.2 0 0 1-3.1 0l-.9-.9a2.2 2.2 0 0 1 0-3.1L15.5 4.5z" />
+        <path d="M17.5 6.5L20 4" />
+        <path d="M6.5 17.5L4 20" />
+      </svg>
+    );
+  }
+  if (role === 'AR') {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M14 4l3.5 3.5-7 7a1.8 1.8 0 0 1-2.5 0l-1-1a1.8 1.8 0 0 1 0-2.5L14 4z" />
+        <path d="M6.5 14.5L4 17" />
+        <circle cx="16.5" cy="16.5" r="3.5" />
+        <path d="M14.3 14.3c1.2 1.2 3.2 3.2 4.4 4.4" />
+      </svg>
+    );
+  }
+  if (role === 'BOWL') {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="8" />
+        <path d="M7.5 6.5c2.2 2.8 2.2 8.2 0 11" />
+        <path d="M16.5 6.5c-2.2 2.8-2.2 8.2 0 11" />
+        <path d="M10.5 9.5l3 1M10.5 12h3M10.5 14.5l3-1" />
+      </svg>
+    );
+  }
+  return null;
+};
+
 /**
  * Lightweight inline SVG cricket jersey token.
  * Zero external image requests; crafted short-sleeve silhouette with collar,
- * shoulder seams, sleeve cuffs, subtle fabric shading, and crisp initials.
+ * shoulder seams, sleeve cuffs, subtle fabric shading, crisp initials, and bottom-right role badge.
  */
-export const JerseyIcon = ({ team, initials, size = 'md', className = '' }) => {
+export const JerseyIcon = ({ team, initials, role, size = 'md', className = '' }) => {
   const isIND = team === 'IND';
   const isSL = team === 'SL';
 
@@ -33,14 +117,18 @@ export const JerseyIcon = ({ team, initials, size = 'md', className = '' }) => {
           ? 'w-8 h-7'
           : 'w-10 h-9 sm:w-11 sm:h-10';
 
+  const roleLabel = ROLE_LABELS[role] || '';
+
   return (
-    <svg
-      viewBox="0 0 56 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={`shrink-0 ${dims} ${className}`}
-      aria-hidden="true"
-    >
+    <div className={`relative inline-flex shrink-0 items-center justify-center ${dims} ${className}`}>
+      <svg
+        viewBox="0 0 56 48"
+        preserveAspectRatio="xMidYMid meet"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-full"
+        aria-hidden="true"
+      >
       {/* Main short-sleeve cricket shirt silhouette */}
       <path
         d="M17.5 4.5 L9.5 8.5 L2.5 18.5 L10 23.5 L13.5 18.5 L13.5 43 C13.5 44.4 14.6 45.5 16 45.5 L40 45.5 C41.4 45.5 42.5 44.4 42.5 43 L42.5 18.5 L46 23.5 L53.5 18.5 L46.5 8.5 L38.5 4.5 L33.5 4.5 C32.3 7.6 30.3 9.2 28 9.2 C25.7 9.2 23.7 7.6 22.5 4.5 Z"
@@ -95,6 +183,17 @@ export const JerseyIcon = ({ team, initials, size = 'md', className = '' }) => {
         </text>
       )}
     </svg>
+      {roleLabel && (
+        <span
+          role="img"
+          aria-label={`${roleLabel} role`}
+          title={roleLabel}
+          className="absolute -bottom-0.5 -right-0.5 w-[18px] h-[18px] sm:w-[20px] sm:h-[20px] rounded-full bg-[#F8FAFC] text-[#0A1419] border border-[#0A1419]/30 flex items-center justify-center shadow-xs"
+        >
+          <RoleIcon role={role} className="w-[13px] h-[13px] sm:w-[15px] sm:h-[15px]" />
+        </span>
+      )}
+    </div>
   );
 };
 

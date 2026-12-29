@@ -77,16 +77,8 @@ const PitchPreview = ({
           <JerseyIcon
             team={player.team}
             initials={getInitials(player.name)}
+            role={player.role}
             size="pitch"
-            className={
-              isBooster
-                ? 'drop-shadow-[0_0_6px_rgba(139,92,246,0.65)]'
-                : isC
-                  ? 'drop-shadow-[0_0_6px_rgba(232,172,103,0.65)]'
-                  : isVC
-                    ? 'drop-shadow-[0_0_6px_rgba(59,130,246,0.65)]'
-                    : ''
-            }
           />
         </div>
 

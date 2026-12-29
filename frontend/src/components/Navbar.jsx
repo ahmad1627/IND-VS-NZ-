@@ -207,6 +207,7 @@ const Navbar = ({ activeTab, setActiveTab, onOpenAuth, onOpenProfile, onOpenRule
               <button
                 type="button"
                 onClick={onOpenAuth}
+                aria-label="Sign in or register"
                 className="fs-btn fs-btn-primary px-3 sm:px-4 py-2 gap-1.5 text-xs uppercase tracking-wider min-h-[40px] shrink-0"
               >
                 <LogIn className="w-4 h-4 stroke-[2.5]" />
